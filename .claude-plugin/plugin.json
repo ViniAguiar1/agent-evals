@@ -1,0 +1,10 @@
+{
+  "name": "agent-evals",
+  "description": "Builds, runs and maintains evals for any LLM feature: scenarios, deterministic graders, calibrated LLM judge, pass rate, latency and cost in every report.",
+  "version": "1.0.0",
+  "author": { "name": "Vinicius Aguiar", "url": "https://viniciusaguiardev.com.br" },
+  "homepage": "https://viniciusaguiardev.com.br/en/skills",
+  "repository": "https://github.com/ViniAguiar1/agent-evals",
+  "license": "MIT",
+  "keywords": ["evals", "llm-as-judge", "agents", "testing", "skills"]
+}

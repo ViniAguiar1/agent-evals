@@ -13,7 +13,7 @@ jobs:
         working-directory: examples/whatsapp-intent
         run: npm ci && npm test && npm run typecheck
       - name: Template copies match the example
-        run: for f in grade.ts run-evals.ts grade.test.ts; do diff templates/typescript/$f examples/whatsapp-intent/$f; done
+        run: for f in grade.ts run-evals.ts grade.test.ts; do diff skills/agent-evals/templates/typescript/$f examples/whatsapp-intent/$f; done
       - name: Python grader tests
-        working-directory: templates/python
+        working-directory: skills/agent-evals/templates/python
         run: python test_grade.py

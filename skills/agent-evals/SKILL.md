@@ -84,7 +84,7 @@ Copy the template for the project's language and wire `callApp`:
 The runner supports `--runs N` (variance), `--only <id>`, `--tag <tag>`, `--min 0.9` (exit 1 below),
 `--no-judge` (deterministic only, free) and `--compare <report.json>` (which scenarios
 flipped). Reports go to `.eval-results/` — add it to `.gitignore`. A complete example
-lives in `examples/whatsapp-intent/`.
+lives at https://github.com/ViniAguiar1/agent-evals/tree/main/examples/whatsapp-intent.
 
 ### 6. Baseline, triage, iterate
 

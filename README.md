@@ -16,30 +16,44 @@ Every report states pass rate, median latency, cost per response and total cost.
 
 ## Install
 
-Claude Code (personal):
+**Claude Code** — inside a session:
 
-```bash
-git clone https://github.com/ViniAguiar1/agent-evals ~/.claude/skills/agent-evals
+```
+/plugin marketplace add ViniAguiar1/skills
+/plugin install agent-evals@viniaguiar-skills
 ```
 
-Per project: clone into `.claude/skills/agent-evals` and commit it. Any agent that reads Agent Skills (`SKILL.md` + references) can use it the same way.
+`ViniAguiar1/skills` is a marketplace that lists all of my skills; add it once and new ones show up in `/plugin`. To install just this one in a single step (Claude Code 2.1.275+):
+
+```
+/plugin install agent-evals --marketplace ViniAguiar1/agent-evals
+```
+
+From the shell, the same commands work as `claude plugin marketplace add …` and `claude plugin install …`. Update with `/plugin marketplace update viniaguiar-skills`, or turn on auto-update for the marketplace in `/plugin`.
+
+**claude.ai / Claude Desktop** — download `agent-evals.zip` from the [latest release](https://github.com/ViniAguiar1/agent-evals/releases/latest) and upload it in your skills settings, or add the marketplace `ViniAguiar1/skills` under Customize › Plugins.
+
+**Manual** — copy `skills/agent-evals/` into `~/.claude/skills/` (or a project's `.claude/skills/`). Any agent that reads Agent Skills can use the folder as is.
 
 ## What's inside
 
 ```
-SKILL.md                       the workflow the agent follows
-references/
-  app-types.md                 what to check per app type, where failures hide
-  scenarios.md                 sources, edge checklist, rubrics, size
-  graders.md                   deterministic check catalog and pitfalls
-  llm-judge.md                 judge design and calibration
-  running-and-reporting.md     runs, report contents, --compare, triage buckets
-  ci.md                        what runs on PRs vs nightly
-templates/
-  typescript/                  grade.ts, judge.ts, run-evals.ts, scenarios.ts, grade.test.ts
-  python/                      grade.py, judge.py, run_evals.py, scenarios.py, test_grade.py
+.claude-plugin/                plugin + marketplace manifests, icon
+skills/agent-evals/
+  SKILL.md                     the workflow the agent follows
+  references/
+    app-types.md               what to check per app type, where failures hide
+    scenarios.md               sources, edge checklist, rubrics, size
+    graders.md                 deterministic check catalog and pitfalls
+    llm-judge.md               judge design and calibration
+    running-and-reporting.md   runs, report contents, --compare, triage buckets
+    ci.md                      what runs on PRs vs nightly
+  templates/
+    typescript/                grade.ts, judge.ts, run-evals.ts, scenarios.ts, grade.test.ts
+    python/                    grade.py, judge.py, run_evals.py, scenarios.py, test_grade.py
 examples/
   whatsapp-intent/             a complete, runnable eval
+scripts/build-zip.sh           builds dist/agent-evals.zip for claude.ai upload
 ```
 
 The templates use the Anthropic SDK for the judge (`claude-sonnet-5-5` by default). The app under test can use any provider — the harness only needs a `Transcript` back.

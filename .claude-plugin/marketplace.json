@@ -1,0 +1,14 @@
+{
+  "name": "agent-evals",
+  "description": "agent-evals by Vinicius Aguiar: an Agent Skill that builds evals for any LLM feature.",
+  "owner": {
+    "name": "Vinicius Aguiar"
+  },
+  "plugins": [
+    {
+      "name": "agent-evals",
+      "source": "./",
+      "description": "Evals for any LLM feature: scenarios, deterministic graders, calibrated LLM judge, cost and latency in every report."
+    }
+  ]
+}
