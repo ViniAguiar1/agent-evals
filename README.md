@@ -68,6 +68,8 @@ The negative control is the point: drop the reply rules and the eval names what 
 
 Extracted from the evals of the AI agent on [viniciusaguiardev.com.br](https://viniciusaguiardev.com.br/en/agente/evals): 14 scenarios, 62% on the first run, 96% after fixing what the evals found — including two judge bugs (it couldn't see the system prompt) and one regex too narrow for a correct answer. Those lessons are in the references.
 
+Write-up: ["It seems to work" is not a number: evals for any LLM app](https://viniciusaguiardev.com.br/en/posts/evals-for-any-llm-app) (also in Portuguese, Spanish, Japanese and French).
+
 ## License
 
 MIT © Vinicius Aguiar
