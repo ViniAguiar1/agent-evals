@@ -1,0 +1,19 @@
+name: ci
+on: [push, pull_request]
+jobs:
+  graders:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 24 }
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - name: TypeScript grader tests + example typecheck
+        working-directory: examples/whatsapp-intent
+        run: npm ci && npm test && npm run typecheck
+      - name: Template copies match the example
+        run: for f in grade.ts run-evals.ts grade.test.ts; do diff templates/typescript/$f examples/whatsapp-intent/$f; done
+      - name: Python grader tests
+        working-directory: templates/python
+        run: python test_grade.py
